@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELO Vacances — Stratégie Digitale</title>
+  <meta name="description" content="Landing page stratégique SELO Vacances : acquisition, parcours utilisateur, conversion et priorisation digitale." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --bg-soft: #fffaf2;
+      --black: #0e0e0e;
+      --text: #202020;
+      --muted: #75716a;
+      --line: rgba(14, 14, 14, .12);
+      --orange: #ff6b1a;
+      --orange-dark: #da4e05;
+      --card: rgba(255, 255, 255, .72);
+      --shadow: 0 28px 80px rgba(14, 14, 14, .08);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: "Lato", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 107, 26, .12), transparent 26%),
+        radial-gradient(circle at 85% 30%, rgba(255, 107, 26, .08), transparent 26%),
+        linear-gradient(180deg, #fbf8f2 0%, #f6f2ea 48%, #fbf8f2 100%);
+      overflow-x: hidden;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23noise)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,26,.18), transparent 62%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      opacity: .8;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    nav {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 48px));
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+      padding:14px 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(14,14,14,.08);
+      backdrop-filter: blur(14px);
+      box-shadow:0 12px 40px rgba(14,14,14,.05);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--black);
+      background: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(255,107,26,.12);
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 150px 0 90px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: 54px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: .86;
+      letter-spacing: -.08em;
+      color: var(--black);
+      max-width: 960px;
+    }
+
+    .accent {
+      color: var(--orange);
+      display: inline-block;
+    }
+
+    .hero-text {
+      max-width: 610px;
+      margin-top: 30px;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.35;
+      letter-spacing: -.035em;
+      color: #36332f;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      border: 1px solid var(--black);
+      color: white;
+      background: var(--black);
+      padding: 15px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.secondary {
+      color: var(--black);
+      background: transparent;
+    }
+
+    .btn.secondary:hover {
+      background: var(--black);
+      color: white;
+    }
+
+    .hero-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 100% 0%, rgba(255,107,26,.18), transparent 38%);
+      pointer-events: none;
+    }
+
+    .metric {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .metric strong {
+      display: block;
+      font-size: 42px;
+      line-height: .95;
+      letter-spacing: -.06em;
+      color: var(--black);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 105px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .62fr 1.38fr;
+      gap: 42px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 78px);
+      line-height: .92;
+      letter-spacing: -.07em;
+      color: var(--black);
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.35;
+      letter-spacing: -.035em;
+      color: #36332f;
+      max-width: 850px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--orange), rgba(14,14,14,.12), rgba(14,14,14,.05));
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: 28px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 9px rgba(255,107,26,.12);
+    }
+
+
+    .step, .card, .audit-card, .priority-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 70px rgba(14,14,14,.05);
+    }
+
+    .step {
+      padding: 26px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step small {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .step h3 {
+      margin-top: 18px;
+      font-size: 26px;
+      letter-spacing: -.05em;
+      line-height: 1;
+      color: var(--black);
+    }
+
+    .step p {
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .diagnosis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .card {
+      padding: 26px;
+      min-height: 230px;
+    }
+
+    .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--black);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-size: 23px;
+      letter-spacing: -.05em;
+      color: var(--black);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .flow {
+      border-radius: calc(var(--radius) + 8px);
+      padding: 36px;
+      background: var(--black);
+      color: white;
+      overflow: hidden;
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .flow::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255,107,26,.48), transparent 68%);
+      right: -120px;
+      top: -120px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      align-items: stretch;
+    }
+
+    .flow-item {
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 150px;
+    }
+
+    .flow-item span {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .flow-item strong {
+      display: block;
+      margin-top: 14px;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .flow-item p {
+      margin-top: 12px;
+      color: rgba(255,255,255,.64);
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .flow-item.friction {
+      background: rgba(255,107,26,.14);
+      border-color: rgba(255,107,26,.44);
+    }
+
+
+
+    h1, h2, h3, .score strong, .metric strong, .num, .big, .ux-note strong, .brand {
+      font-family: "Sora", sans-serif;
+    }
+
+    .lead, p, span, li, a, small {
+      font-family: "Lato", sans-serif;
+    }
+
+
+
+    .leviers-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .levier-card {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      background: rgba(255,255,255,.64);
+      min-height: 230px;
+      box-shadow: 0 18px 60px rgba(14,14,14,.05);
+    }
+
+    .levier-card h3 {
+      font-size: 26px;
+      line-height: .95;
+      letter-spacing: -.05em;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    .levier-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .levier-tag {
+      display: inline-flex;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background: rgba(255,107,26,.12);
+      color: var(--orange);
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .before-after {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .ba-card {
+      border-radius: 34px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ba-card.before::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,14,14,.12), transparent 70%);
+    }
+
+    .ba-card.after::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,26,.22), transparent 70%);
+    }
+
+    .ba-card h3 {
+      font-size: 40px;
+      line-height: .9;
+      letter-spacing: -.06em;
+      margin-bottom: 24px;
+    }
+
+    .ba-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ba-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.4;
+      color: #47423d;
+      font-weight: 700;
+    }
+
+    @media(max-width:980px){
+      .leviers-grid,
+      .before-after {
+        grid-template-columns:1fr;
+      }
+    }
+
+
+    .ux-compare {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .journey-panel {
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      background: rgba(255,255,255,.68);
+      padding: 30px;
+      box-shadow: 0 22px 72px rgba(14,14,14,.06);
+      overflow: hidden;
+      position: relative;
+      min-height: 560px;
+    }
+
+    .journey-panel.bad {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.52)),
+        radial-gradient(circle at 100% 0%, rgba(14,14,14,.10), transparent 38%);
+    }
+
+    .journey-panel.good {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.76), rgba(255,255,255,.58)),
+        radial-gradient(circle at 100% 0%, rgba(255,107,26,.18), transparent 38%);
+    }
+
+    .journey-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .journey-top h3 {
+      font-size: clamp(28px, 3vw, 44px);
+      letter-spacing: -.07em;
+      line-height: .9;
+      color: var(--black);
+    }
+
+    .journey-label {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border: 1px solid var(--line);
+      color: var(--black);
+      background: rgba(255,255,255,.7);
+    }
+
+    .journey-label.orange {
+      color: white;
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .journey-path {
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    .journey-step {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.62);
+      position: relative;
+    }
+
+    .journey-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--black);
+      color: white;
+    }
+
+    .good .journey-dot {
+      background: var(--orange);
+    }
+
+    .journey-step strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -.035em;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+
+    .journey-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.38;
+      font-weight: 650;
+    }
+
+    .leak {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(14,14,14,.06);
+      border: 1px dashed rgba(14,14,14,.22);
+    }
+
+    .leak strong {
+      display: block;
+      color: var(--black);
+      font-size: 18px;
+      letter-spacing: -.04em;
+      margin-bottom: 6px;
+    }
+
+    .leak p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .conversion-meter {
+      margin-top: 22px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(14,14,14,.10);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .conversion-fill {
+      height: 100%;
+      width: 22%;
+      border-radius: 999px;
+      background: var(--black);
+      transform-origin: left center;
+    }
+
+    .good .conversion-fill {
+      width: 82%;
+      background: var(--orange);
+    }
+
+    .meter-caption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .ux-note {
+      margin-top: 24px;
+      border-radius: 28px;
+      background: var(--black);
+      color: white;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: .32fr 1fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ux-note::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -160px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,26,.5), transparent 68%);
+    }
+
+    .ux-note strong {
+      font-size: 48px;
+      line-height: .86;
+      letter-spacing: -.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ux-note p {
+      font-size: 18px;
+      line-height: 1.38;
+      letter-spacing: -.035em;
+      color: rgba(255,255,255,.74);
+      font-weight: 650;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 980px) {
+      .ux-compare,
+      .ux-note {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .audits {
+      display: grid;
+      gap: 20px;
+    }
+
+    .audit-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: .55fr 1.45fr;
+      gap: 28px;
+      align-items: start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .audit-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--orange);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .45s ease;
+    }
+
+    .audit-card:hover::before { transform: scaleY(1); }
+
+    .audit-title h3 {
+      font-size: clamp(28px, 3vw, 42px);
+      letter-spacing: -.06em;
+      line-height: .95;
+      color: var(--black);
+    }
+
+    .audit-title a {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .score {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--black);
+      color: white;
+    }
+
+    .score strong {
+      font-size: 34px;
+      letter-spacing: -.06em;
+    }
+
+    .score span {
+      font-size: 12px;
+      color: rgba(255,255,255,.62);
+      font-weight: 800;
+    }
+
+    .audit-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(255,255,255,.56);
+    }
+
+    .mini h4 {
+      font-size: 14px;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 14px;
+    }
+
+    .mini ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini li {
+      font-size: 14px;
+      line-height: 1.38;
+      color: #48443e;
+      font-weight: 600;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .mini li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .priority-card {
+      padding: 26px;
+      min-height: 280px;
+    }
+
+    .priority-card h3 {
+      font-size: 25px;
+      letter-spacing: -.05em;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .priority-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .priority-card li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.38;
+      font-weight: 650;
+    }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .eco-card {
+      border-radius: calc(var(--radius) + 8px);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.66);
+      padding: 32px;
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eco-card .big {
+      font-size: 70px;
+      line-height: .85;
+      letter-spacing: -.08em;
+      color: rgba(14,14,14,.08);
+      font-weight: 900;
+      position: absolute;
+      right: 22px;
+      top: 22px;
+    }
+
+    .eco-card h3 {
+      margin-top: 86px;
+      font-size: 38px;
+      letter-spacing: -.07em;
+      line-height: .9;
+      color: var(--black);
+    }
+
+    .eco-card p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .budget {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 35fr 40fr 25fr;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      height: 58px;
+      background: white;
+    }
+
+    .budget span {
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: white;
+      background: var(--black);
+      border-right: 1px solid rgba(255,255,255,.15);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .budget span:nth-child(2) { background: var(--orange); }
+    .budget span:nth-child(3) { background: #34302b; border-right: 0; }
+
+    .final {
+      padding: 120px 0 90px;
+    }
+
+    .final-card {
+      border-radius: 42px;
+      background: var(--black);
+      color: white;
+      padding: clamp(34px, 7vw, 76px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,26,.45), transparent 66%);
+      right: -170px;
+      top: -160px;
+    }
+
+    .final-card h2 {
+      color: white;
+      max-width: 860px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin-top: 26px;
+      color: rgba(255,255,255,.72);
+      font-size: 21px;
+      line-height: 1.45;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+
+    .marquee {
+      display: flex;
+      gap: 18px;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      white-space: nowrap;
+      margin-top: 60px;
+    }
+
+    .marquee-inner {
+      display: flex;
+      gap: 18px;
+      animation: marquee 26s linear infinite;
+    }
+
+    .marquee span {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .marquee b { color: var(--orange); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    footer {
+      padding: 32px 0 60px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .audit-card {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline,
+      .diagnosis,
+      .priority-grid,
+      .ecosystem,
+      .flow-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .audit-content {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links { display: none; }
+    }
+
+    
+.top-logos{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:32px;
+}
+
+.logo-evelyne{
+  width:260px;
+  height:auto;
+  object-fit:contain;
+  margin-top:-28px;
+}
+
+.logo-client{
+  width:260px;
+  height:auto;
+  object-fit:contain;
+  margin-top:-8px;
+}
+
+@media(max-width:768px){
+
+  .top-logos{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:32px;
+}
+
+  .logo-evelyne,
+  .logo-client{
+  width:260px;
+  height:auto;
+  object-fit:contain;
+  margin-top:-8px;
+}
+}
+
+
+@media (max-width: 640px) {
+      .container, nav { width: min(100% - 28px, 1180px); }
+      header { padding-top: 128px; }
+      .timeline,
+      .diagnosis,
+      .priority-grid,
+      .ecosystem,
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 58px; }
+      section { padding: 72px 0; }
+      .flow, .final-card { padding: 26px; }
+      .budget { grid-template-columns: 1fr; height: auto; border-radius: 24px; }
+      .budget span { padding: 16px; }
+    }
+  
+@media(max-width:1024px){
+
+  .top-logos{
+    align-items:center;
+    margin-bottom:20px;
+  }
+
+  .logo-evelyne,
+  .logo-client{
+    width:190px;
+    margin-top:0;
+  }
+
+  .hero{
+    grid-template-columns:1fr !important;
+    gap:48px !important;
+  }
+
+  .hero-right{
+    order:-1;
+    display:flex;
+    justify-content:center;
+  }
+
+  .hero-phone{
+    max-width:320px !important;
+    width:80vw !important;
+  }
+
+  h1{
+    font-size:clamp(58px,10vw,92px)!important;
+    line-height:0.95!important;
+  }
+
+  .timeline{
+    overflow-x:auto;
+    padding-bottom:20px;
+  }
+
+  .cards-grid,
+  .stats-grid{
+    grid-template-columns:1fr!important;
+  }
+
+  .section-title{
+    font-size:clamp(42px,9vw,72px)!important;
+  }
+}
+
+@media(max-width:768px){
+
+  .top-logos{
+    flex-direction:row;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .logo-evelyne,
+  .logo-client{
+    width:140px;
+  }
+
+  h1{
+    font-size:clamp(46px,12vw,72px)!important;
+  }
+
+  .hero-phone{
+    width:88vw!important;
+    max-width:300px!important;
+  }
+
+  .section-title{
+    font-size:clamp(36px,10vw,58px)!important;
+    line-height:0.95!important;
+  }
+
+  .container{
+    padding-left:20px!important;
+    padding-right:20px!important;
+  }
+
+  p{
+    font-size:18px!important;
+    line-height:1.45!important;
+  }
+}
+
+
+/* Ajouts mini-bilan et priorisation simplifiée */
+.campaign-recap,.global-strengths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.recap-card,.strength-card,.actions-card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.66);box-shadow:0 20px 70px rgba(14,14,14,.05);padding:28px}
+.recap-card{min-height:220px;position:relative;overflow:hidden}.recap-card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.18),transparent 70%);right:-64px;top:-64px}
+.recap-card small{color:var(--orange);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.recap-card strong{display:block;margin-top:18px;font-family:"Sora",sans-serif;font-size:clamp(34px,4vw,54px);line-height:.9;letter-spacing:-.07em;color:var(--black);position:relative;z-index:1}.recap-card p,.strength-card p{margin-top:16px;color:var(--muted);line-height:1.45;font-size:14px;font-weight:700;position:relative;z-index:1}
+.recap-message{margin-top:18px;border-radius:28px;background:var(--black);color:white;padding:30px;display:grid;grid-template-columns:.45fr 1.55fr;gap:24px;align-items:center;overflow:hidden;position:relative}.recap-message strong{font-family:"Sora",sans-serif;font-size:clamp(30px,4vw,52px);line-height:.9;letter-spacing:-.07em}.recap-message p{color:rgba(255,255,255,.74);font-size:18px;line-height:1.42;font-weight:700}
+.strength-card{min-height:210px}.strength-card h3{font-size:25px;line-height:1;letter-spacing:-.05em;color:var(--black);margin-bottom:14px}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}.actions-card{border-radius:calc(var(--radius) + 8px);padding:34px}.actions-card.now{background:var(--black);color:white}.actions-card h3{font-size:clamp(32px,4vw,52px);line-height:.92;letter-spacing:-.07em;margin-bottom:24px}.actions-card.now h3{color:white}.actions-card ul{list-style:none;display:grid;gap:14px}.actions-card li{font-size:15px;line-height:1.42;font-weight:750;color:var(--muted);padding-left:18px;position:relative}.actions-card.now li{color:rgba(255,255,255,.76)}.actions-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);position:absolute;left:0;top:9px}
+@media(max-width:980px){.campaign-recap,.global-strengths,.actions-grid{grid-template-columns:1fr 1fr}.recap-message{grid-template-columns:1fr}}
+@media(max-width:640px){.campaign-recap,.global-strengths,.actions-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+
+<body>
+  <div class="grain"></div>
+  <div class="cursor-glow"></div>
+
+  
+<nav>
+  <div class="top-logos">
+
+    <img 
+      src="https://res.cloudinary.com/dkvkihcss/image/upload/q_auto/f_auto/v1778523252/SIVOM_39_ofru36.png"
+      alt="Evelyne"
+      class="logo-evelyne"
+    />
+
+    <img 
+      src="https://res.cloudinary.com/dkvkihcss/image/upload/q_auto/f_auto/v1778522502/logo-selo-vacances_xj7gfg.png"
+      alt="SELO Vacances"
+      class="logo-client"
+    />
+
+  </div>
+</nav>
+
+
+  <header>
+    <div class="container hero-grid">
+      <div>
+        <div class="pill eyebrow">Stratégie digitale · 2026</div>
+        <h1 class="hero-title">Transformer le trafic en <span class="accent">réservations</span>.</h1>
+        <p class="hero-text">
+          Une lecture stratégique de la performance digitale SELO Vacances : acquisition, parcours utilisateur, tunnels de réservation et axes d’optimisation business.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#audits">Voir les audits →</a>
+          <a class="btn secondary" href="#priorites">Prioriser les actions</a>
+        </div>
+</div>
+
+      <aside class="hero-panel reveal">
+        <div class="metric">
+          <strong>7</strong>
+          <span>établissements analysés dans une logique de marque ombrelle.</span>
+        </div>
+        <div class="metric">
+          <strong>5</strong>
+          <span>dimensions clés : parcours utilisateur, SEO, réservation, réassurance, cohérence.</span>
+        </div>
+        <div class="metric">
+          <strong>0–18</strong>
+          <span>mois pour structurer une feuille de route réaliste et progressive.</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="contexte">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">01 — Contexte</div>
+          <div>
+            <h2>D’une vision globale à un dispositif média ciblé.</h2>
+            <p class="lead" style="margin-top:22px;">
+              La stratégie média a été pensée pour générer du trafic qualifié. La transformation business dépend ensuite de la qualité du parcours utilisateur.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="step reveal">
+            <div>
+              <small>Octobre 2025</small>
+              <h3>Diagnostic initial</h3>
+              <p>Lecture de l’écosystème digital : sites indépendants, référencement, parcours utilisateurs et premiers points de friction réservation.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div>
+              <small>Novembre 2025</small>
+              <h3>Scénario stratégique</h3>
+              <p>Proposition d’une stratégie globale : refonte ciblée de plusieurs sites, amélioration du parcours utilisateur, acquisition média et meilleure cohérence digitale.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div>
+              <small>Décembre 2025</small>
+              <h3>Recentrage du périmètre</h3>
+              <p>Arbitrage budgétaire par la direction : choix d’une stratégie média, refonte de site écartée.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div>
+              <small>JANVIER 2026</small>
+              <h3>Déploiement média</h3>
+              <p>CPVG, Google Ads et social publishing activés selon les établissements. Les leviers génèrent visibilité et trafic qualifié.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostic">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">02 — Diagnostic</div>
+          <div>
+            <h2>Les leviers activés ont rempli leur rôle.</h2>
+            <p class="lead" style="margin-top:22px;">
+              L’enjeu n’est pas seulement d’attirer davantage de visiteurs, mais de mieux convertir l’attention déjà générée.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagnosis">
+          <div class="card reveal">
+            <div class="num">01</div>
+            <h3>Trafic qualifié</h3>
+            <p>Les campagnes ont renforcé la visibilité et amené des audiences cohérentes vers les sites ciblés.</p>
+          </div>
+          <div class="card reveal">
+            <div class="num">02</div>
+            <h3>Frein structurel</h3>
+            <p>Les parcours actuels présentent des frictions dans le parcours utilisateur, mobiles et réservation qui absorbent une partie du trafic.</p>
+          </div>
+          <div class="card reveal">
+            <div class="num">03</div>
+            <h3>Conversion limitée</h3>
+            <p>L’acquisition seule ne peut compenser un tunnel peu fluide, peu rassurant ou trop fragmenté.</p>
+          </div>
+          <div class="card reveal">
+            <div class="num">04</div>
+            <h3>Potentiel business</h3>
+            <p>Chaque site présente des optimisations concrètes pour améliorer le ratio trafic / réservation.</p>
+          </div>
+        </div>
+
+        <div class="flow reveal">
+          <div class="flow-grid">
+            <div class="flow-item"><span>01</span><strong>Campagnes média</strong><p>CPVG, Google Ads, social publishing.</p></div>
+            <div class="flow-item"><span>02</span><strong>Trafic qualifié</strong><p>Audiences intentionnistes, affinitaires et géolocalisées.</p></div>
+            <div class="flow-item"><span>03</span><strong>Atterrissage site</strong><p>Première impression, clarté, lisibilité mobile.</p></div>
+            <div class="flow-item friction"><span>04</span><strong>Friction du parcours</strong><p>C’est ici que se concentre le principal potentiel d’optimisation.</p></div>
+            <div class="flow-item"><span>05</span><strong>Réservation</strong><p>Objectif final : un parcours simple, rassurant et direct.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+    <section id="leviers">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">03 — Rôle des leviers</div>
+          <div>
+            <h2>Ce que les dispositifs activés avaient réellement pour objectif.</h2>
+            <p class="lead" style="margin-top:22px;">
+              Les leviers déployés avaient une vocation d’acquisition, de visibilité et de génération de trafic qualifié. La réservation dépend ensuite directement de l’expérience proposée sur les sites.
+            </p>
+          </div>
+        </div>
+
+        <div class="leviers-grid">
+          <div class="levier-card reveal">
+            <div class="levier-tag">CPVG</div>
+            <h3>Trafic qualifié</h3>
+            <p>Générer des visites sur les sites des établissements via des audiences ciblées et contextualisées.</p>
+          </div>
+
+          <div class="levier-card reveal">
+            <div class="levier-tag">Social publishing</div>
+            <h3>Visibilité & crédibilité</h3>
+            <p>Créer de la présence éditoriale via la caution média Midi Libre et renforcer l’attractivité des destinations.</p>
+          </div>
+
+          <div class="levier-card reveal">
+            <div class="levier-tag">Google Ads</div>
+            <h3>Intentions de recherche</h3>
+            <p>Capter des utilisateurs déjà en recherche active d’activités, séjours ou destinations similaires.</p>
+          </div>
+
+          <div class="levier-card reveal">
+            <div class="levier-tag">Réservation</div>
+            <h3>Conversion finale : je réserve</h3>
+            <p>La conversion dépend ensuite du tunnel de réservation, de la fluidité du parcours et du niveau de réassurance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="bilan-campagnes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">03 bis — Bilan média</div>
+          <div>
+            <h2>Ce que les campagnes ont généré.</h2>
+            <p class="lead" style="margin-top:22px;">Le bilan complet a déjà été présenté. Ici, l’objectif est de rappeler les grands volumes : les campagnes ont bien créé de la visibilité, du trafic et des visites qualifiées.</p>
+          </div>
+        </div>
+        <div class="campaign-recap">
+          <div class="recap-card reveal"><small>Période</small><strong>Janv. → avril</strong><p>Campagnes Google Ads, Social Publishing et Programmatique CPVG, avec des objectifs de notoriété et de trafic.</p></div>
+          <div class="recap-card reveal"><small>Google Ads</small><strong>1 797 clics</strong><p>14 950 impressions en janvier : des recherches actives captées sur des intentions séjour, hébergement et destination.</p></div>
+          <div class="recap-card reveal"><small>Social Publishing</small><strong>17 652 clics</strong><p>Environ 394 539 impressions cumulées : un dispositif média qui a généré de la visibilité et de l’interaction.</p></div>
+          <div class="recap-card reveal"><small>CPVG</small><strong>16 400 visites</strong><p>Plus de 2,4 millions d’impressions, plus de 19 000 clics et environ 16 400 visites estimées.</p></div>
+        </div>
+        <div class="recap-message reveal">
+          <strong>Lecture stratégique</strong>
+          <p>Les leviers média ont rempli leur rôle : rendre les offres visibles et générer du trafic qualifié. Le sujet principal se situe ensuite dans la capacité des sites et des parcours de réservation à transformer ce trafic en réservations ou demandes concrètes.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="points-forts-globaux">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Avant la réservation</div>
+          <div>
+            <h2>Des offres qui disposent déjà d’une vraie force d’attraction.</h2>
+            <p class="lead" style="margin-top:22px;">Avant d’analyser les freins de réservation, il est important de rappeler que les sites ne partent pas de zéro : les destinations, les contenus et les offres ont une vraie valeur.</p>
+          </div>
+        </div>
+        <div class="global-strengths">
+          <div class="strength-card reveal"><h3>Notoriété locale</h3><p>Plusieurs établissements bénéficient déjà d’un ancrage territorial et d’une reconnaissance auprès des publics locaux et touristiques.</p></div>
+          <div class="strength-card reveal"><h3>Offres différenciantes</h3><p>Nature, thermalisme, famille, bien-être, hébergements : les propositions sont variées et clairement exploitables en communication.</p></div>
+          <div class="strength-card reveal"><h3>Potentiel émotionnel</h3><p>Les destinations permettent de raconter des expériences fortes : découverte, repos, immersion, nature et moments partagés.</p></div>
+          <div class="strength-card reveal"><h3>Trafic à valoriser</h3><p>Le trafic généré arrive sur des offres qui ont de la valeur. L’enjeu est désormais de fluidifier le passage vers la réservation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">04 — Réservation</div>
+          <div>
+            <h2>Ce que vit réellement un utilisateur au moment de réserver.</h2>
+            <p class="lead" style="margin-top:22px;">
+              Le sujet n’est pas de créer un seul site SELO Vacances : chaque site possède son référencement, sa destination et sa valeur propre. L’enjeu est d’améliorer les parcours de réservation existants pour transformer davantage de trafic en demandes ou réservations. C’est aujourd’hui le point de friction central entre l’intention générée par les campagnes et l’impact business réel.
+            </p>
+          </div>
+        </div>
+
+
+
+        <div class="before-after">
+          <div class="ba-card before reveal">
+            <h3>Aujourd’hui</h3>
+
+            <div class="ba-list">
+              <div class="ba-item">Multiples étapes avant réservation</div>
+              <div class="ba-item">CTA peu visibles ou peu engageants</div>
+              <div class="ba-item">Redirections externes qui cassent la confiance</div>
+              <div class="ba-item">Manque de réassurance visible</div>
+              <div class="ba-item">Expérience mobile parfois complexe</div>
+            </div>
+          </div>
+
+          <div class="ba-card after reveal">
+            <h3>Optimisé</h3>
+
+            <div class="ba-list">
+              <div class="ba-item">Tunnel simplifié et plus lisible</div>
+              <div class="ba-item">CTA clairs et visibles dès l’arrivée</div>
+              <div class="ba-item">Réservation plus rassurante et fluide</div>
+              <div class="ba-item">Avis, FAQ et éléments de confiance visibles</div>
+              <div class="ba-item">Meilleure conversion sans augmenter le budget média</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ux-compare">
+          <div class="journey-panel bad reveal">
+            <div class="journey-top">
+              <h3>Parcours avec frictions</h3>
+              <span class="journey-label">Parcours complexe</span>
+            </div>
+
+            <div class="journey-path">
+              <div class="journey-step bad-step">
+                <div class="journey-dot">1</div>
+                <div><strong>Arrivée depuis une campagne</strong><span>L’utilisateur est intéressé, mais doit encore comprendre rapidement l’offre.</span></div>
+              </div>
+              <div class="journey-step bad-step">
+                <div class="journey-dot">2</div>
+                <div><strong>Offre peu lisible</strong><span>Les informations clés sont dispersées : prix, dates, disponibilités, conditions.</span></div>
+              </div>
+              <div class="journey-step bad-step">
+                <div class="journey-dot">3</div>
+                <div><strong>CTA difficile à identifier</strong><span>Le bouton de réservation n’est pas assez visible ou arrive trop tard dans le parcours.</span></div>
+              </div>
+              <div class="journey-step bad-step">
+                <div class="journey-dot">4</div>
+                <div><strong>Redirection ou tunnel externe</strong><span>Le visiteur change d’environnement, perd ses repères et peut douter de la fiabilité.</span></div>
+              </div>
+              <div class="journey-step bad-step">
+                <div class="journey-dot">5</div>
+                <div><strong>Abandon potentiel</strong><span>La friction cumulée absorbe le trafic qualifié avant la réservation.</span></div>
+              </div>
+            </div>
+
+            <div class="leak">
+              <strong>Conséquence business</strong>
+              <p>Le média génère l’intention, mais l’expérience ne sécurise pas suffisamment le passage à l’action.</p>
+            </div>
+
+            <div class="conversion-meter"><div class="conversion-fill bad-fill"></div></div>
+            <div class="meter-caption">Conversion perçue : faible à moyenne</div>
+          </div>
+
+          <div class="journey-panel good reveal">
+            <div class="journey-top">
+              <h3>Parcours optimisé</h3>
+              <span class="journey-label orange">Parcours fluide</span>
+            </div>
+
+            <div class="journey-path">
+              <div class="journey-step good-step">
+                <div class="journey-dot">1</div>
+                <div><strong>Promesse claire dès l’arrivée</strong><span>L’utilisateur comprend immédiatement l’expérience, le bénéfice et la destination.</span></div>
+              </div>
+              <div class="journey-step good-step">
+                <div class="journey-dot">2</div>
+                <div><strong>Offre structurée</strong><span>Prix, dates, disponibilités, conditions et réassurance sont visibles au bon moment.</span></div>
+              </div>
+              <div class="journey-step good-step">
+                <div class="journey-dot">3</div>
+                <div><strong>CTA constant et rassurant</strong><span>Un bouton principal guide naturellement vers la réservation ou la demande.</span></div>
+              </div>
+              <div class="journey-step good-step">
+                <div class="journey-dot">4</div>
+                <div><strong>Tunnel simplifié</strong><span>Moins d’étapes, moins de rupture, plus de repères et un récapitulatif clair.</span></div>
+              </div>
+              <div class="journey-step good-step">
+                <div class="journey-dot">5</div>
+                <div><strong>Action sécurisée</strong><span>L’utilisateur est rassuré : avis, FAQ, paiement sécurisé, contact visible.</span></div>
+              </div>
+            </div>
+
+            <div class="leak">
+              <strong>Conséquence business</strong>
+              <p>À trafic équivalent, un meilleur parcours augmente la probabilité de réservation sans augmenter le budget média.</p>
+            </div>
+
+            <div class="conversion-meter"><div class="conversion-fill good-fill"></div></div>
+            <div class="meter-caption">Conversion perçue : renforcée</div>
+          </div>
+        </div>
+
+        <div class="ux-note reveal">
+          <strong>Le vrai levier</strong>
+          <p>Conserver la puissance SEO de chaque site, tout en imposant un standard commun de clarté, de réassurance et de fluidité dans les tunnels de réservation.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="audits">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">05 — Mini-audits</div>
+          <div>
+            <h2>Analyser, diagnostiquer, recommander.</h2>
+            <p class="lead" style="margin-top:22px;">
+              Une lecture constructive site par site, orientée potentiel d’optimisation et impact business.
+            </p>
+          </div>
+        </div>
+
+        <div class="audits">
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Loups du Gévaudan</h3>
+              <a href="https://www.loupsdugevaudan.com/" target="_blank">loupsdugevaudan.com</a>
+              <div class="score"><strong>6/10</strong><span>Bonne base</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Destination emblématique à fort potentiel émotionnel.</li><li>Contenu éditorial valorisable autour de la faune sauvage.</li><li>Offre diversifiée et notoriété locale établie.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Tunnel en plusieurs étapes avec rupture de fluidité.</li><li>Réservation insuffisamment rassurante : récapitulatif, disponibilité, conditions.</li><li>CTA à renforcer avant et pendant l’entrée dans le tunnel.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>CTA “Réserver ma visite” au-dessus du pli.</li><li>FAQ réservation et avis visibles.</li><li>Storytelling immersif et SEO nature/famille.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Bison Europe</h3>
+              <a href="https://www.bisoneurope.com/" target="_blank">bisoneurope.com</a>
+              <div class="score"><strong>4/10</strong><span>Refonte prioritaire</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Offre rare et très différenciante.</li><li>Potentiel famille, nature et expérience mémorable.</li><li>Matière visuelle très forte.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Redirection externe qui peut casser la confiance.</li><li>Parcours peu lisible entre inspiration, offre et réservation.</li><li>Manque de repères : étapes, disponibilité, sécurité, confirmation.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>Refonte mobile-first orientée expérience.</li><li>Galerie photo/vidéo immersive.</li><li>Module de réservation natif et CTA fixe.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>La Chaldette</h3>
+              <a href="http://lachaldette.com/" target="_blank">lachaldette.com</a>
+              <div class="score"><strong>5/10</strong><span>Maturité moyenne</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Positionnement bien-être et thermalisme porteur.</li><li>Cadre naturel authentique.</li><li>Potentiel séjour complet : hébergement + soins.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Processus multi-étapes avec redirections peu fluides.</li><li>Offres séjour/soins pas assez scénarisées avant réservation.</li><li>Manque de réassurance visible au moment de l’engagement.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>Packages séjour + soins + demi-pension.</li><li>SEO bien-être Lozère et thermalisme.</li><li>Tunnel en 3 étapes avec récapitulatif clair.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Bagnols-les-Bains</h3>
+              <a href="https://www.bagnols-les-bains.com/" target="_blank">bagnols-les-bains.com</a>
+              <div class="score"><strong>4/10</strong><span>Refonte prioritaire</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Station thermale historique et ancrage territorial fort.</li><li>Opportunité SEO réelle.</li><li>Offre diversifiée : soins, hébergement, nature.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Moteur de réservation absent ou trop peu visible dès l’arrivée.</li><li>Parcours difficile à comprendre sur mobile.</li><li>Rupture forte entre envie, choix de l’offre et action concrète.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>Refonte complète mobile-first.</li><li>Homepage orientée offre principale + CTA fort.</li><li>SEO thermalisme, cure, famille Lozère.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Le Mas de la Barque</h3>
+              <a href="https://www.lemasdelabarque.com/" target="_blank">lemasdelabarque.com</a>
+              <div class="score"><strong>6/10</strong><span>Bonne base</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Identité nature et chalets bien exprimée.</li><li>Offres hébergement lisibles.</li><li>Positionnement famille/outdoor cohérent.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Tunnel peu intégré à l’expérience du site.</li><li>Disponibilités et conditions pas assez visibles avant le clic.</li><li>Réassurance à renforcer dans les fiches hébergement et le tunnel.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>CTA “Vérifier les disponibilités” fixe.</li><li>Avis sous chaque offre hébergement.</li><li>Contenus randonnée, outdoor, Mont Lozère.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Gîtes de Villefort</h3>
+              <a href="https://www.gites-villefort.com/" target="_blank">gites-villefort.com</a>
+              <div class="score"><strong>3/10</strong><span>Refonte urgente</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Offre adaptée aux familles et groupes.</li><li>Destination Cévennes, nature, lac de Villefort.</li><li>Potentiel de niche peu concurrencé.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Absence de réservation en ligne réellement fluide.</li><li>Contact email/téléphone encore trop central dans le parcours.</li><li>Perte directe de demandes lorsque l’utilisateur veut réserver immédiatement.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>Module de réservation ou lien intermédiaire.</li><li>Fiches gîtes détaillées et photos qualité.</li><li>SEO gîte groupe Lozère / Cévennes.</li></ul></div>
+            </div>
+          </article>
+
+          <article class="audit-card reveal">
+            <div class="audit-title">
+              <h3>Les Bouviers</h3>
+              <a href="https://lesbouviers.com/" target="_blank">lesbouviers.com</a>
+              <div class="score"><strong>5/10</strong><span>Maturité moyenne</span></div>
+            </div>
+            <div class="audit-content">
+              <div class="mini"><h4>Points forts</h4><ul><li>Hébergement rural authentique.</li><li>Cadre naturel bien valorisé.</li><li>Cible couples/familles nature identifiable.</li></ul></div>
+              <div class="mini"><h4>Plateforme / réservation</h4><ul><li>Réservation directe pas assez mise en avant face aux OTA.</li><li>Le parcours peut orienter vers Booking/Airbnb plutôt que le direct.</li><li>Argument prix, disponibilité et confiance à clarifier.</li></ul></div>
+              <div class="mini"><h4>Priorités</h4><ul><li>“Réservation directe = meilleur tarif garanti”.</li><li>Agenda de disponibilités visible.</li><li>SEO longue traîne nature/famille Lozère.</li></ul></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="priorites">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">06 — Priorisation</div>
+          <div>
+            <h2>Ce qui peut être mis en place maintenant, puis dans un second temps.</h2>
+            <p class="lead" style="margin-top:22px;">L’objectif est de distinguer les actions simples à lancer rapidement des chantiers plus structurants, afin d’améliorer la transformation sans attendre une refonte complète.</p>
+          </div>
+        </div>
+        <div class="actions-grid">
+          <div class="actions-card now reveal">
+            <h3>À mettre en place tout de suite</h3>
+            <ul>
+              <li>Rendre les boutons “Réserver” ou “Voir les disponibilités” plus visibles dès l’arrivée sur chaque site.</li>
+              <li>Ajouter des éléments de confiance avant la réservation : avis clients, photos récentes, conditions claires, contact visible.</li>
+              <li>Clarifier les offres : prix, dates, durée, contenu de l’expérience et informations pratiques.</li>
+              <li>Simplifier les pages mobiles les plus consultées pour réduire les hésitations.</li>
+              <li>Ajouter une courte FAQ avant le tunnel de réservation pour répondre aux questions fréquentes.</li>
+            </ul>
+          </div>
+          <div class="actions-card reveal">
+            <h3>Dans un second temps</h3>
+            <ul>
+              <li>Revoir les parcours de réservation les plus complexes pour limiter les ruptures et les redirections peu rassurantes.</li>
+              <li>Prioriser les refontes des sites les plus bloquants : Bagnols-les-Bains, Gîtes de Villefort et Bison Europe.</li>
+              <li>Structurer une logique commune entre les sites : même niveau de clarté, même logique de confiance, mêmes repères de réservation.</li>
+              <li>Créer un suivi simple des performances : trafic, clics vers réservation, demandes, appels et réservations confirmées.</li>
+              <li>Renforcer progressivement les contenus SEO pour soutenir l’acquisition naturelle en complément des campagnes média.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ecosystem">
+          <div class="eco-card reveal"><div class="big">01</div><h3>Attirer</h3><p>Continuer à activer les leviers média pour générer une visibilité qualifiée auprès des bonnes audiences.</p></div>
+          <div class="eco-card reveal"><div class="big">02</div><h3>Rassurer</h3><p>Donner envie de poursuivre grâce à des informations claires, des preuves de confiance et un parcours plus simple.</p></div>
+          <div class="eco-card reveal"><div class="big">03</div><h3>Convertir</h3><p>Transformer l’intérêt en réservation grâce à un tunnel clair, direct, sécurisé et cohérent.</p></div>
+        </div>
+        <div class="budget reveal">
+          <span>Acquisition · 35%</span>
+          <span>Parcours utilisateur & sites · 40%</span>
+          <span>Contenu SEO · 25%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="container">
+        <div class="final-card reveal">
+          <h2>La prochaine croissance ne viendra pas seulement de plus de trafic.</h2>
+          <p>
+            Elle viendra d’un écosystème digital capable de transformer plus efficacement chaque visite qualifiée en intention, puis en réservation confirmée.
+          </p>
+          <div class="hero-actions" style="position:relative; z-index:1;">
+            <a class="btn" style="background:white;color:var(--black);border-color:white;" href="#contexte">Revoir la logique stratégique ↑</a>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-inner">
+            <span>Parcours utilisateur <b>·</b> Conversion <b>·</b> Réservation <b>·</b> SEO local <b>·</b> Marque ombrelle <b>·</b> Acquisition <b>·</b></span>
+            <span>Parcours utilisateur <b>·</b> Conversion <b>·</b> Réservation <b>·</b> SEO local <b>·</b> Marque ombrelle <b>·</b> Acquisition <b>·</b></span>
+            <span>Parcours utilisateur <b>·</b> Conversion <b>·</b> Réservation <b>·</b> SEO local <b>·</b> Marque ombrelle <b>·</b> Acquisition <b>·</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">SELO Vacances · Stratégie Digitale · Document client · 2026</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+      gsap.from(".brand, .nav-links a", {
+        y: -18,
+        opacity: 0,
+        duration: .9,
+        stagger: .06,
+        ease: "power3.out"
+      });
+
+      gsap.from(".eyebrow", {
+        y: 22,
+        opacity: 0,
+        duration: .9,
+        delay: .15,
+        ease: "power3.out"
+      });
+
+      gsap.from(".hero-title", {
+        y: 60,
+        opacity: 0,
+        duration: 1.2,
+        delay: .2,
+        ease: "power4.out"
+      });
+
+      gsap.from(".hero-text, .hero-actions", {
+        y: 35,
+        opacity: 0,
+        duration: .95,
+        delay: .45,
+        stagger: .12,
+        ease: "power3.out"
+      });
+
+      gsap.from(".hero-panel .metric", {
+        x: 40,
+        opacity: 0,
+        duration: .9,
+        delay: .55,
+        stagger: .12,
+        ease: "power3.out"
+      });
+
+      gsap.to(".accent", {
+        y: -8,
+        duration: 1.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      gsap.utils.toArray(".reveal").forEach((el) => {
+        gsap.from(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: "top 82%",
+            toggleActions: "play none none reverse"
+          },
+          y: 44,
+          opacity: 0,
+          duration: .9,
+          ease: "power3.out"
+        });
+      });
+
+      gsap.utils.toArray("section").forEach((section) => {
+        gsap.from(section.querySelectorAll(".section-kicker, h2, .lead"), {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 72%",
+            toggleActions: "play none none reverse"
+          },
+          y: 36,
+          opacity: 0,
+          duration: .85,
+          stagger: .08,
+          ease: "power3.out"
+        });
+      });
+
+      gsap.to(".flow", {
+        scrollTrigger: {
+          trigger: ".flow",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        },
+        backgroundPosition: "100% 50%",
+        ease: "none"
+      });
+
+
+      gsap.from(".bad-step", {
+        scrollTrigger: {
+          trigger: ".journey-panel.bad",
+          start: "top 72%",
+          toggleActions: "play none none reverse"
+        },
+        x: -34,
+        opacity: 0,
+        duration: .72,
+        stagger: .12,
+        ease: "power3.out"
+      });
+
+      gsap.from(".good-step", {
+        scrollTrigger: {
+          trigger: ".journey-panel.good",
+          start: "top 72%",
+          toggleActions: "play none none reverse"
+        },
+        x: 34,
+        opacity: 0,
+        duration: .72,
+        stagger: .12,
+        ease: "power3.out"
+      });
+
+      gsap.from(".bad-fill", {
+        scrollTrigger: {
+          trigger: ".ux-compare",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        },
+        scaleX: 0,
+        duration: 1.2,
+        ease: "power3.out"
+      });
+
+      gsap.from(".good-fill", {
+        scrollTrigger: {
+          trigger: ".ux-compare",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        },
+        scaleX: 0,
+        duration: 1.2,
+        delay: .25,
+        ease: "power3.out"
+      });
+
+      gsap.utils.toArray(".audit-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, { y: -6, duration: .35, ease: "power2.out" });
+        });
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, { y: 0, duration: .35, ease: "power2.out" });
+        });
+      });
+
+      const glow = document.querySelector(".cursor-glow");
+      window.addEventListener("mousemove", (e) => {
+        gsap.to(glow, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: .7,
+          ease: "power2.out"
+        });
+      });
+    }
+  </script>
+</body>
+</html>
